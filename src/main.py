@@ -8,9 +8,10 @@ You will implement the functions in recommender.py:
 - score_song
 - recommend_songs
 """
-
+from evaluation import reliability_score
 from recommender import load_songs, recommend_songs
-
+from bias import detect_bias
+from diversity import diversify_recommendations
 
 def main() -> None:
     songs = load_songs("data/songs.csv") 
@@ -27,7 +28,21 @@ def main() -> None:
         print(f"\n=== {name} ===\n")
 
         recommendations = recommend_songs(user_prefs, songs, k=5)
+        from pipeline import run_pipeline
 
+        result = run_pipeline(user_prefs, songs, k=5)
+
+        recommendations = result["recommendations"]
+        confidence = result["confidence"]
+        bias_msg = result["bias"]
+        critique = result["critique"]
+        recommendations = diversify_recommendations(recommendations, k=5)        
+        confidence = reliability_score([r[0] for r in recommendations])
+        print(f"System confidence: {confidence:.2f}")
+
+        bias_msg = detect_bias([r[0] for r in recommendations])
+        print(bias_msg)
+        print(critique + "\n")
         for i, rec in enumerate(recommendations, 1):
             song, score, explanation = rec
 

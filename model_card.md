@@ -63,7 +63,7 @@ If the dataset is imbalanced, some genres will dominate recommendations.
 * Improve diversity in recommendations
 * Add more features (tempo, valence, danceability)
 
-## Personal Reflection
+## sPersonal Reflection
 My biggest learning moment was seeing how simple scoring rules can still produce meaningful recommendations.
 Even without machine learning, combining features like genre, mood, and energy gives results that feel personalized.
 AI tools helped speed up coding and debugging, but I had to double-check outputs because small mistakes caused errors.

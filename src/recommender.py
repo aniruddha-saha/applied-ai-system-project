@@ -38,12 +38,46 @@ class Recommender:
         self.songs = songs
 
     def recommend(self, user: UserProfile, k: int = 5) -> List[Song]:
-        # TODO: Implement recommendation logic
-        return self.songs[:k]
+        scored = []
+
+        for song in self.songs:
+            score = 0
+
+            # GENRE
+            if song.genre == user.favorite_genre:
+                score += 20
+
+            # MOOD
+            if song.mood == user.favorite_mood:
+                score += 30
+
+            # ENERGY
+            energy_diff = abs(song.energy - user.target_energy)
+            score += max(0, 1 - energy_diff) * 40
+
+            scored.append((song, score))
+
+        scored.sort(key=lambda x: x[1], reverse=True)
+
+        return [s[0] for s in scored[:k]]
 
     def explain_recommendation(self, user: UserProfile, song: Song) -> str:
-        # TODO: Implement explanation logic
-        return "Explanation placeholder"
+        reasons = []
+
+        if song.genre == user.favorite_genre:
+            reasons.append("matches your favorite genre")
+
+        if song.mood == user.favorite_mood:
+            reasons.append("fits your mood")
+
+        energy_diff = abs(song.energy - user.target_energy)
+
+        if energy_diff < 0.2:
+            reasons.append("very close energy match")
+        elif energy_diff < 0.4:
+            reasons.append("moderate energy match")
+
+        return ", ".join(reasons) if reasons else "general recommendation"
 
 import csv
 

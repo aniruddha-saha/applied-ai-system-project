@@ -1,0 +1,8 @@
+{'genre': 'pop', 'mood': 'happy', 'energy': 0.9} | 1.0 | No major bias detected
+{'genre': 'lofi', 'mood': 'calm', 'energy': 0.3} | 0.8 | Moderate genre bias detected
+{'genre': 'rock', 'mood': 'intense', 'energy': 0.95} | 1.0 | No major bias detected
+{'genre': 'pop', 'mood': 'sad', 'energy': 0.95} | 1.0 | No major bias detected
+{'genre': 'pop', 'mood': 'happy', 'energy': 0.9} | 1.0 | No major bias detected
+{'genre': 'lofi', 'mood': 'calm', 'energy': 0.3} | 0.8 | Moderate genre bias detected
+{'genre': 'rock', 'mood': 'intense', 'energy': 0.95} | 1.0 | No major bias detected
+{'genre': 'pop', 'mood': 'sad', 'energy': 0.95} | 1.0 | No major bias detected
